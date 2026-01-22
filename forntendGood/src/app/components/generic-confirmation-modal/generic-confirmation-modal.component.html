@@ -1,0 +1,46 @@
+<p-dialog
+  [(visible)]="visible"
+  [header]="title"
+  [modal]="true"
+  [closable]="!loading"
+  [style]="{ width: '450px' }"
+  (onHide)="close()"
+>
+  <div class="modal-content">
+    <p class="message">{{ message }}</p>
+
+    <div class="form-group" *ngIf="showTextInput">
+      <label [for]="textInputLabel">{{ textInputLabel }}</label>
+      <input
+        [id]="textInputLabel"
+        type="text"
+        pInputText
+        [(ngModel)]="inputValue"
+        [placeholder]="textInputPlaceholder"
+        [disabled]="loading"
+      />
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      [label]="cancelButtonLabel"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      [disabled]="loading"
+      (click)="onCancel()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      [label]="okButtonLabel"
+      icon="pi pi-check"
+      [loading]="loading"
+      [disabled]="loading || (showTextInput && !inputValue)"
+      (click)="onOk()"
+    ></button>
+  </ng-template>
+</p-dialog>

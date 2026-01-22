@@ -1,0 +1,112 @@
+<div class="layout-container">
+  <header class="layout-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1 class="logo-text">Book Haven</h1>
+        <button
+          *ngIf="isMobile"
+          pButton
+          type="button"
+          icon="pi pi-bars"
+          (click)="toggleSideNav()"
+          class="p-button-text p-button-plain menu-toggle"
+          aria-label="Toggle menu"
+        ></button>
+      </div>
+      <nav class="main-nav" *ngIf="!isMobile && isLoggedIn">
+        <a routerLink="/books" routerLinkActive="active"> Books </a>
+        <a routerLink="/categories" routerLinkActive="active" *ngIf="isAdmin"> Categories </a>
+        <a routerLink="/users" routerLinkActive="active" *ngIf="isAdmin"> Users </a>
+        <a routerLink="/loans" routerLinkActive="active" *ngIf="isAdmin"> Loans </a>
+      </nav>
+      <div class="header-right" *ngIf="!isMobile">
+        <a
+          *ngIf="isLoggedIn && !isAdmin"
+          class="user-email-link"
+          (click)="navigateToUserDetails()"
+          >{{ currentUserEmail }}</a
+        >
+        <span class="user-email" *ngIf="isLoggedIn && isAdmin">{{ currentUserEmail }}</span>
+        <button
+          *ngIf="isLoggedIn"
+          pButton
+          type="button"
+          label="Logout"
+          icon="pi pi-sign-out"
+          (click)="logout()"
+          class="p-button-text p-button-plain logout-button"
+        ></button>
+        <button
+          *ngIf="!isLoggedIn"
+          pButton
+          type="button"
+          label="Login"
+          icon="pi pi-sign-in"
+          (click)="navigateToLogin()"
+          class="p-button-text p-button-plain login-button"
+        ></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="side-nav-overlay" *ngIf="isMobile && sideNavOpen" (click)="closeSideNav()"></div>
+
+  <aside class="side-nav" [class.open]="sideNavOpen" *ngIf="isMobile && isLoggedIn">
+    <nav class="side-nav-content">
+      <a routerLink="/books" routerLinkActive="active" (click)="closeSideNav()">
+        <span>Books</span>
+      </a>
+      <a
+        routerLink="/categories"
+        routerLinkActive="active"
+        (click)="closeSideNav()"
+        *ngIf="isAdmin"
+      >
+        <span>Categories</span>
+      </a>
+      <a routerLink="/users" routerLinkActive="active" (click)="closeSideNav()" *ngIf="isAdmin">
+        <span>Users</span>
+      </a>
+      <a routerLink="/loans" routerLinkActive="active" (click)="closeSideNav()" *ngIf="isAdmin">
+        <span>Loans</span>
+      </a>
+      <div class="side-nav-user-section">
+        <a
+          *ngIf="isLoggedIn && !isAdmin"
+          class="side-nav-user-email-link"
+          (click)="navigateToUserDetails(); closeSideNav()"
+          >{{ currentUserEmail }}</a
+        >
+        <span class="side-nav-user-email" *ngIf="isLoggedIn && isAdmin">{{
+          currentUserEmail
+        }}</span>
+        <button
+          *ngIf="isLoggedIn"
+          pButton
+          type="button"
+          label="Logout"
+          icon="pi pi-sign-out"
+          (click)="logout(); closeSideNav()"
+          class="p-button-text p-button-plain side-nav-logout-button"
+        ></button>
+        <button
+          *ngIf="!isLoggedIn"
+          pButton
+          type="button"
+          label="Login"
+          icon="pi pi-sign-in"
+          (click)="navigateToLogin(); closeSideNav()"
+          class="p-button-text p-button-plain side-nav-login-button"
+        ></button>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="layout-main">
+    <router-outlet />
+  </main>
+
+  <footer class="layout-footer">
+    <p>&copy; {{ currentYear }} Book Haven. All rights reserved.</p>
+  </footer>
+</div>

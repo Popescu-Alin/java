@@ -1,0 +1,110 @@
+<div class="page-container categories-container">
+  <div class="page-header categories-header">
+    <h1>Categories</h1>
+  </div>
+
+  <div class="page-content categories-content">
+    <p-card>
+      <div class="search-section">
+        <div class="search-field">
+          <label for="searchCategory">Search Categories</label>
+          <input
+            id="searchCategory"
+            type="text"
+            pInputText
+            placeholder="Search by name"
+            [(ngModel)]="searchTerm"
+            (keyup.enter)="loadCategories()"
+          />
+        </div>
+        <div class="header-actions">
+          <button
+            pButton
+            type="button"
+            icon="pi pi-plus"
+            label="Add Category"
+            (click)="openAddModal()"
+            class="p-button-primary"
+          ></button>
+        </div>
+      </div>
+
+      <div class="table-container" *ngIf="!loading && filteredCategories.length > 0">
+        <p-table [value]="filteredCategories">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-category>
+            <tr>
+              <td>{{ category.categoryId }}</td>
+              <td>
+                <strong>{{ category.name }}</strong>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-pencil"
+                    class="p-button-sm p-button-text"
+                    (click)="openEditModal(category)"
+                    title="Edit"
+                  ></button>
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-trash"
+                    class="p-button-sm p-button-text p-button-danger"
+                    (click)="openDeleteModal(category)"
+                    title="Delete"
+                  ></button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div class="loading-container" *ngIf="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading categories</p>
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && (!categories || categories.length === 0)">
+        <i class="pi pi-tags" style="font-size: 3rem; color: #ccc"></i>
+        <h3>No data found</h3>
+      </div>
+
+      <div
+        class="empty-state"
+        *ngIf="!loading && categories.length > 0 && filteredCategories.length === 0"
+      >
+        <i class="pi pi-search" style="font-size: 3rem; color: #ccc"></i>
+        <h3>No results found</h3>
+      </div>
+    </p-card>
+  </div>
+</div>
+
+<app-edit-category-modal
+  [(visible)]="showCategoryModal"
+  [category]="selectedCategory"
+  [loading]="categoryModalLoading"
+  (save)="onSaveCategory($event)"
+  (cancel)="closeCategoryModal()"
+></app-edit-category-modal>
+
+<app-generic-confirmation-modal
+  [(visible)]="showDeleteModal"
+  title="Delete Category"
+  [message]="getDeleteMessage()"
+  okButtonLabel="Delete"
+  cancelButtonLabel="Cancel"
+  [loading]="deleteLoading"
+  (ok)="deleteCategory()"
+  (cancel)="closeDeleteModal()"
+></app-generic-confirmation-modal>

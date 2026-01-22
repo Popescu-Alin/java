@@ -1,0 +1,232 @@
+<div class="page-container books-container">
+  <div class="page-header books-header">
+    <h1>Books</h1>
+    <button
+      *ngIf="isAdmin()"
+      pButton
+      type="button"
+      icon="pi pi-plus"
+      label="Add Book"
+      (click)="openAddBookModal()"
+      class="p-button-primary"
+    ></button>
+  </div>
+
+  <div class="page-content books-content">
+    <p-card>
+      <div class="search-section">
+        <div class="search-fields">
+          <div class="search-field">
+            <label for="searchTitle">Title</label>
+            <input
+              id="searchTitle"
+              type="text"
+              pInputText
+              placeholder="Title"
+              [(ngModel)]="searchTitle"
+              (keyup.enter)="onSearch()"
+            />
+          </div>
+          <div class="search-field">
+            <label for="searchAuthor">Author</label>
+            <input
+              id="searchAuthor"
+              type="text"
+              pInputText
+              placeholder="Author"
+              [(ngModel)]="searchAuthor"
+              (keyup.enter)="onSearch()"
+            />
+          </div>
+          <div class="search-field">
+            <label for="searchPublisher">Publisher</label>
+            <input
+              id="searchPublisher"
+              type="text"
+              pInputText
+              placeholder="Publisher"
+              [(ngModel)]="searchPublisher"
+              (keyup.enter)="onSearch()"
+            />
+          </div>
+          <div class="search-field">
+            <label for="searchCollection">Collection</label>
+            <input
+              id="searchCollection"
+              type="text"
+              pInputText
+              placeholder="Collection"
+              [(ngModel)]="searchCollection"
+              (keyup.enter)="onSearch()"
+            />
+          </div>
+          <div class="search-field">
+            <label for="searchCategory">Category</label>
+            <input
+              id="searchCategory"
+              type="text"
+              pInputText
+              placeholder="Category"
+              [(ngModel)]="searchCategory"
+              (keyup.enter)="onSearch()"
+            />
+          </div>
+          <div class="search-field">
+            <label for="searchYear">Publication Year</label>
+            <input
+              id="searchYear"
+              type="number"
+              pInputText
+              placeholder="Publication Year"
+              [(ngModel)]="searchYear"
+              (keyup.enter)="onSearch()"
+            />
+          </div>
+        </div>
+        <div class="search-actions">
+          <button
+            pButton
+            type="button"
+            label="Search"
+            icon="pi pi-search"
+            (click)="onSearch()"
+            [loading]="loading"
+          ></button>
+          <button
+            pButton
+            type="button"
+            label="Clear"
+            icon="pi pi-times"
+            severity="secondary"
+            [outlined]="true"
+            (click)="clearSearch()"
+          ></button>
+        </div>
+      </div>
+
+      <div class="table-container" *ngIf="!loading && books && books.length > 0">
+        <p-table
+          [value]="books"
+          [paginator]="true"
+          [rows]="pageSize"
+          [totalRecords]="totalItems"
+          [lazy]="true"
+          [first]="currentPage * pageSize"
+          (onLazyLoad)="onPageChange($event)"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Year</th>
+              <th>Collection</th>
+              <th>Publisher</th>
+              <th>Edition</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th *ngIf="isLoggedIn()">Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-book>
+            <tr>
+              <td>
+                <div class="title-format-container">
+                  <a
+                    *ngIf="isAdmin()"
+                    [routerLink]="['/books', book.bookID]"
+                    class="clickable-link book-title-link"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <strong>{{ book.title }}{{ book.format ? ' - ' + book.format : '' }}</strong>
+                  </a>
+                  <strong *ngIf="!isAdmin()"
+                    >{{ book.title }}{{ book.format ? ' - ' + book.format : '' }}</strong
+                  >
+                  <div class="isbn-display">{{ book.isbn }}</div>
+                </div>
+              </td>
+              <td>{{ book.author }}</td>
+              <td>{{ book.year }}</td>
+              <td>{{ book.collection }}</td>
+              <td>{{ book.publisher }}</td>
+              <td>{{ book.edition }}</td>
+              <td class="book-category-cell">
+                <div
+                  class="book-category-display"
+                  (click)="toggleBookCategories(book.bookID, $event)"
+                  *ngIf="book.categories && book.categories.length > 0"
+                >
+                  <span class="category-count"
+                    >{{ book.categories.length }} categor{{
+                      book.categories.length === 1 ? 'y' : 'ies'
+                    }}</span
+                  >
+                  <i
+                    class="pi pi-chevron-down"
+                    [class.rotated]="expandedCategoryBookId === book.bookID"
+                  ></i>
+                </div>
+                <div
+                  class="category-placeholder"
+                  *ngIf="!book.categories || book.categories.length === 0"
+                >
+                  No categories
+                </div>
+                <div
+                  class="book-categories-list"
+                  *ngIf="
+                    expandedCategoryBookId === book.bookID &&
+                    book.categories &&
+                    book.categories.length > 0
+                  "
+                >
+                  <div class="category-list-item" *ngFor="let category of book.categories">
+                    {{ category.name }}
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="status-cell">
+                  <span>{{ getAvailabilityLabel(book) }}</span>
+                </div>
+              </td>
+              <td *ngIf="isLoggedIn()">
+                <div class="action-buttons">
+                  <button
+                    *ngIf="isElectronic(book)"
+                    pButton
+                    type="button"
+                    icon="pi pi-download"
+                    label="Download"
+                    class="p-button-sm p-button-text"
+                    (click)="downloadBook(book)"
+                    [title]="'Download ' + book.title"
+                  ></button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div class="loading-container" *ngIf="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading books</p>
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && (!books || books.length === 0)">
+        <i class="pi pi-book" style="font-size: 3rem; color: #ccc"></i>
+        <h3>No books found</h3>
+      </div>
+    </p-card>
+  </div>
+</div>
+
+<app-edit-book-modal
+  *ngIf="isAdmin()"
+  [(visible)]="showAddBookModal"
+  [book]="null"
+  [loading]="addBookLoading"
+  (update)="onAddBook($event)"
+  (cancel)="onAddBookCancel()"
+></app-edit-book-modal>

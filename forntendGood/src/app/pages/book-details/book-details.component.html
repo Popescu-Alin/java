@@ -1,0 +1,229 @@
+<div class="book-details-container">
+  <div class="book-details-header d-flex justify-content-between align-items-center">
+    <h1>Book Details</h1>
+
+    <div class="d-flex gap-2">
+      <button
+        pButton
+        type="button"
+        icon="pi pi-arrow-left"
+        label="Back to Books"
+        class="p-button-text"
+        (click)="goBack()"
+      ></button>
+      <button
+        pButton
+        type="button"
+        icon="pi pi-pencil"
+        label="Edit Book"
+        class="p-button-text"
+        (click)="openEditBookModal()"
+      ></button>
+      <button
+        *ngIf="book && !book.electronic"
+        pButton
+        type="button"
+        icon="pi pi-book"
+        label="Borrow"
+        class="p-button-text"
+        [disabled]="!hasAvailableCopies()"
+        (click)="openBorrowBookModal()"
+      ></button>
+      <button
+        pButton
+        type="button"
+        icon="pi pi-trash"
+        label="Delete Book"
+        class="p-button-text delete-book-button"
+        severity="danger"
+        (click)="openDeleteBookModal()"
+      ></button>
+    </div>
+  </div>
+
+  <div class="book-details-content" *ngIf="!loading && book">
+    <p-card>
+      <div class="book-info">
+        <div class="book-info-header">
+          <h2>{{ book.title }}</h2>
+          <span *ngIf="book.electronic">Electronic</span>
+        </div>
+        <div class="book-info-grid">
+          <div class="info-item">
+            <label>Author:</label>
+            <span>{{ book.author }}</span>
+          </div>
+          <div class="info-item">
+            <label>ISBN:</label>
+            <span>{{ book.isbn }}</span>
+          </div>
+          <div class="info-item">
+            <label>Publisher:</label>
+            <span>{{ book.publisher }}</span>
+          </div>
+          <div class="info-item">
+            <label>Collection:</label>
+            <span>{{ book.collection }}</span>
+          </div>
+          <div class="info-item">
+            <label>Year:</label>
+            <span>{{ book.year }}</span>
+          </div>
+          <div class="info-item">
+            <label>Edition:</label>
+            <span>{{ book.edition }}</span>
+          </div>
+          <div class="info-item">
+            <label>Format:</label>
+            <span>{{ book.format }}</span>
+          </div>
+          <div class="info-item">
+            <label>Pages:</label>
+            <span>{{ book.pages }}</span>
+          </div>
+          <div class="info-item" *ngIf="!book.electronic">
+            <label>Total Copies:</label>
+            <span>{{ getTotalCopies() }}</span>
+          </div>
+          <div class="info-item" *ngIf="!book.electronic">
+            <label>Available Copies:</label>
+            <span>{{ getAvailableCopies() }}</span>
+          </div>
+          <div class="info-item" *ngIf="book.categories && book.categories.length > 0">
+            <label>Categories:</label>
+            <span>
+              <span *ngFor="let category of book.categories">{{ category.name }}</span>
+            </span>
+          </div>
+        </div>
+        <div class="book-info-actions" *ngIf="book.electronic">
+          <button
+            pButton
+            type="button"
+            icon="pi pi-download"
+            label="Download Book"
+            (click)="downloadBook()"
+            class="p-button-primary"
+          ></button>
+        </div>
+      </div>
+    </p-card>
+
+    <p-card>
+      <div class="copies-header">
+        <h3>Book Copies</h3>
+        <button
+          *ngIf="!book.electronic"
+          pButton
+          type="button"
+          icon="pi pi-plus"
+          label="Add Copy"
+          (click)="openAddCopyModal()"
+        ></button>
+      </div>
+
+      <div class="table-container" *ngIf="copies.length > 0">
+        <p-table [value]="copies">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Barcode</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-copy>
+            <tr>
+              <td>{{ copy.barcode }}</td>
+              <td>
+                <span>{{ copy.available ? 'Available' : 'Not Available' }}</span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-pencil"
+                    class="p-button-sm p-button-text"
+                    (click)="openEditCopyModal(copy)"
+                    title="Edit"
+                  ></button>
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-trash"
+                    class="p-button-sm p-button-text p-button-danger"
+                    (click)="openDeleteCopyModal(copy)"
+                    title="Delete"
+                  ></button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div class="empty-state" *ngIf="copies.length === 0 && !book.electronic">
+        <i class="pi pi-inbox" style="font-size: 3rem; color: #ccc"></i>
+        <h3>No copies</h3>
+      </div>
+
+      <div class="empty-state" *ngIf="book.electronic">
+        <i class="pi pi-file-pdf" style="font-size: 3rem; color: #ccc"></i>
+        <h3>Electronic Book</h3>
+        <p>This is an electronic book and does not have physical copies.</p>
+      </div>
+    </p-card>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    <p>Loading book details</p>
+  </div>
+</div>
+
+<app-add-copy-modal
+  [(visible)]="showCopyModal"
+  [book]="book"
+  [copy]="selectedCopy"
+  [loading]="copyModalLoading"
+  (add)="onSaveCopy($event)"
+  (update)="onSaveCopy($event)"
+  (cancel)="onCopyModalCancel()"
+></app-add-copy-modal>
+
+<app-generic-confirmation-modal
+  [(visible)]="showDeleteCopyModal"
+  title="Delete Book Copy"
+  [message]="'Are you sure you want to delete this copy?'"
+  okButtonLabel="Delete"
+  cancelButtonLabel="Cancel"
+  [loading]="deleteCopyLoading"
+  (ok)="deleteCopy()"
+  (cancel)="onDeleteCopyCancel()"
+></app-generic-confirmation-modal>
+
+<app-generic-confirmation-modal
+  [(visible)]="showDeleteBookModal"
+  title="Delete Book"
+  [message]="getDeleteBookMessage()"
+  okButtonLabel="Delete"
+  cancelButtonLabel="Cancel"
+  [loading]="deleteBookLoading"
+  (ok)="deleteBook()"
+  (cancel)="onDeleteBookCancel()"
+></app-generic-confirmation-modal>
+
+<app-edit-book-modal
+  [(visible)]="showEditBookModal"
+  [book]="book"
+  [loading]="editBookLoading"
+  (update)="onUpdateBook($event)"
+  (cancel)="onEditBookCancel()"
+></app-edit-book-modal>
+
+<app-borrow-book-modal
+  [(visible)]="showBorrowBookModal"
+  [book]="book"
+  (borrow)="onBorrowBook()"
+  (cancel)="onBorrowBookCancel()"
+></app-borrow-book-modal>

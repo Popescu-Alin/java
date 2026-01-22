@@ -1,0 +1,55 @@
+<p-dialog
+  [visible]="visible"
+  header="Edit Copy"
+  [modal]="true"
+  [style]="{ width: '500px' }"
+  [closable]="!loading"
+  (onHide)="close()"
+>
+  <form [formGroup]="editCopyForm" (ngSubmit)="onUpdate()">
+    <div class="form-group">
+      <label for="barcode">Barcode *</label>
+      <input
+        id="barcode"
+        type="text"
+        pInputText
+        formControlName="barcode"
+        placeholder="Enter barcode"
+        [disabled]="loading"
+      />
+      <small
+        *ngIf="editCopyForm.get('barcode')?.invalid && editCopyForm.get('barcode')?.touched"
+        class="p-error"
+      >
+        Barcode is required
+      </small>
+    </div>
+    <div class="form-group">
+      <label for="available">Available</label>
+      <div style="margin-top: 0.5rem">
+        <p-checkbox formControlName="available" [binary]="true" [disabled]="loading"></p-checkbox>
+      </div>
+    </div>
+  </form>
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Cancel"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      [disabled]="loading"
+      (click)="onCancel()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      label="Update"
+      icon="pi pi-check"
+      [loading]="loading"
+      [disabled]="loading || editCopyForm.invalid"
+      (click)="onUpdate()"
+    ></button>
+  </ng-template>
+</p-dialog>

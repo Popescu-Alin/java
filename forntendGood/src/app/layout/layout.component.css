@@ -1,0 +1,301 @@
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+.layout-header {
+  background-color: #1976d2;
+  color: white;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-text {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+}
+
+.menu-toggle {
+  color: white !important;
+  padding: 0.5rem !important;
+}
+
+.menu-toggle ::ng-deep .p-button-icon {
+  color: white;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.main-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.main-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.main-nav a.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-email {
+  color: white;
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}
+
+.user-email-link {
+  color: white;
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.user-email-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.logout-button,
+.login-button {
+  color: white !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.logout-button ::ng-deep .p-button-icon,
+.login-button ::ng-deep .p-button-icon {
+  color: white;
+}
+
+.logout-button ::ng-deep .p-button-label,
+.login-button ::ng-deep .p-button-label {
+  color: white;
+}
+
+.logout-button:hover,
+.login-button:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.side-nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  transition: opacity 0.3s ease;
+}
+
+.side-nav {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100vh;
+  background-color: white;
+  z-index: 999;
+  transition: left 0.3s ease;
+  overflow-y: auto;
+}
+
+.side-nav.open {
+  left: 0;
+}
+
+.side-nav-content {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  height: 100%;
+}
+
+.side-nav-content a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.side-nav-content a:hover {
+  background-color: #f5f5f5;
+}
+
+.side-nav-content a.active {
+  background-color: #e3f2fd;
+  border-left-color: #1976d2;
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.side-nav-content a i {
+  font-size: 1.25rem;
+}
+
+.side-nav-content a span {
+  font-size: 1rem;
+}
+
+.side-nav-user-section {
+  margin-top: auto;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.side-nav-user-email {
+  color: #666;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.side-nav-user-email-link {
+  color: #1976d2;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.side-nav-user-email-link:hover {
+  color: #1565c0;
+  text-decoration: underline;
+}
+
+.side-nav-logout-button,
+.side-nav-login-button {
+  width: 100%;
+  justify-content: flex-start;
+  color: #333 !important;
+  padding: 0.5rem 0 !important;
+}
+
+.side-nav-logout-button ::ng-deep .p-button-icon,
+.side-nav-login-button ::ng-deep .p-button-icon {
+  color: #333;
+}
+
+.side-nav-logout-button ::ng-deep .p-button-label,
+.side-nav-login-button ::ng-deep .p-button-label {
+  color: #333;
+}
+
+.side-nav-logout-button:hover,
+.side-nav-login-button:hover {
+  background-color: #f5f5f5 !important;
+}
+
+.layout-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.layout-footer {
+  background-color: #f5f5f5;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: #666;
+  margin-top: auto;
+}
+
+.layout-footer p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 799px) {
+  .layout-header {
+    padding: 1rem;
+  }
+
+  .header-content {
+    flex-wrap: wrap;
+  }
+
+  .app-title {
+    font-size: 1.25rem;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .layout-main {
+    padding: 1rem;
+  }
+
+  .layout-footer {
+    padding: 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .layout-header {
+    padding: 0.75rem;
+  }
+
+  .app-title {
+    font-size: 1rem;
+  }
+
+  .layout-main {
+    padding: 0.75rem;
+  }
+}
+

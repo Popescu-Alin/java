@@ -1,0 +1,225 @@
+<p-dialog
+  [(visible)]="visible"
+  [header]="book ? 'Edit Book' : 'Add Book'"
+  [modal]="true"
+  [style]="{ width: '600px' }"
+  [closable]="!loading"
+  (onHide)="close()"
+  *ngIf="editBookData"
+>
+  <div class="form-container">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="editTitle">Title *</label>
+        <input
+          id="editTitle"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.title"
+          placeholder="Enter book title"
+          [disabled]="loading"
+        />
+      </div>
+      <div class="form-group">
+        <label for="editAuthor">Author *</label>
+        <input
+          id="editAuthor"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.author"
+          placeholder="Enter author"
+          [disabled]="loading"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group" style="grid-column: 1 / -1">
+        <label for="editCategories">Categories *</label>
+        <p-multiSelect
+          id="editCategories"
+          [(ngModel)]="editBookData.categories"
+          [options]="allCategories"
+          optionLabel="name"
+          placeholder="Select categories"
+          [disabled]="loading || loadingCategories"
+          [loading]="loadingCategories"
+          display="chip"
+          styleClass="w-full"
+        ></p-multiSelect>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="editPublisher">Publisher *</label>
+        <input
+          id="editPublisher"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.publisher"
+          placeholder="Enter publisher"
+          [disabled]="loading"
+        />
+      </div>
+      <div class="form-group">
+        <label for="editCollection">Collection *</label>
+        <input
+          id="editCollection"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.collection"
+          placeholder="Enter collection"
+          [disabled]="loading"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="editIsbn">ISBN *</label>
+        <input
+          id="editIsbn"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.isbn"
+          placeholder="Enter ISBN"
+          [disabled]="loading"
+        />
+      </div>
+      <div class="form-group">
+        <label for="editYear">Year *</label>
+        <input
+          id="editYear"
+          type="number"
+          pInputText
+          [(ngModel)]="editBookData.year"
+          placeholder="Enter year"
+          [disabled]="loading"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="editEdition">Edition *</label>
+        <input
+          id="editEdition"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.edition"
+          placeholder="Enter edition"
+          [disabled]="loading"
+          [required]="true"
+        />
+      </div>
+      <div class="form-group">
+        <label for="editTranslator">Translator *</label>
+        <input
+          id="editTranslator"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.translator"
+          placeholder="Enter translator"
+          [disabled]="loading"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="editFormat">Format *</label>
+        <input
+          id="editFormat"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.format"
+          placeholder="Enter format"
+          [disabled]="loading"
+        />
+      </div>
+      <div class="form-group">
+        <label for="editCoverType">Cover Type *</label>
+        <input
+          id="editCoverType"
+          type="text"
+          pInputText
+          [(ngModel)]="editBookData.coverType"
+          placeholder="Enter cover type"
+          [disabled]="loading"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="editPages">Pages *</label>
+        <input
+          id="editPages"
+          type="number"
+          pInputText
+          [(ngModel)]="editBookData.pages"
+          placeholder="Enter pages"
+          [disabled]="loading"
+        />
+      </div>
+      <div class="form-group">
+        <label for="editElectronic">Electronic</label>
+        <div style="margin-top: 0.5rem">
+          <p-checkbox
+            [(ngModel)]="editBookData.electronic"
+            [binary]="true"
+            [disabled]="loading"
+          ></p-checkbox>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row" *ngIf="editBookData.electronic">
+      <div class="form-group" style="grid-column: 1 / -1">
+        <label for="pdfUpload"
+          >PDF File {{ book ? '(upload it if you want to replace the old one)' : '' }}</label
+        >
+        <input
+          id="pdfUpload"
+          type="file"
+          accept=".pdf,application/pdf"
+          (change)="onPdfFileSelected($event)"
+          [disabled]="loading"
+          class="file-input"
+        />
+        <small *ngIf="selectedPdfFile" class="file-info">
+          Selected: {{ selectedPdfFile.name }} ({{
+            (selectedPdfFile.size / 1024 / 1024).toFixed(2)
+          }}
+          MB)
+        </small>
+        <small *ngIf="!selectedPdfFile " class="file-info">
+          Current PDF is uploaded
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Cancel"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      [disabled]="loading"
+      (click)="onCancel()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      [label]="book ? 'Update' : 'Add'"
+      icon="pi pi-check"
+      [loading]="loading"
+      [disabled]="loading || !isFormValid()"
+      (click)="onUpdate()"
+    ></button>
+  </ng-template>
+</p-dialog>

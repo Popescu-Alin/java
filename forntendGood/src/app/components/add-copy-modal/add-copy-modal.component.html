@@ -1,0 +1,41 @@
+<p-dialog
+  [(visible)]="visible"
+  [header]="copy ? 'Edit Copy' : 'Add Copy'"
+  [modal]="true"
+  [style]="{ width: '500px' }"
+  [closable]="!loading"
+  (onHide)="close()"
+>
+  <div class="form-group">
+    <label for="barcode">Barcode *</label>
+    <input
+      id="barcode"
+      type="text"
+      pInputText
+      [(ngModel)]="newCopy.barcode"
+      placeholder="Enter barcode"
+      [disabled]="loading"
+    />
+  </div>
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Cancel"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      [disabled]="loading"
+      (click)="onCancel()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      [label]="copy ? 'Update' : 'Add'"
+      icon="pi pi-check"
+      [loading]="loading"
+      [disabled]="loading || !newCopy.barcode?.trim()"
+      (click)="onSave()"
+    ></button>
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,92 @@
+<p-dialog
+  [(visible)]="visible"
+  header="Borrow Book"
+  [modal]="true"
+  [style]="{ width: '500px' }"
+  [closable]="!loading"
+  (onHide)="close()"
+>
+  <div class="form-container">
+    <div class="form-group">
+      <label for="user">User *</label>
+      <select
+        id="user"
+        pInputText
+        [(ngModel)]="selectedUser"
+        [disabled]="loading || loadingUsers"
+        class="w-full"
+      >
+        <option [ngValue]="null" disabled>Select a user</option>
+        <option *ngFor="let user of activeUsers" [ngValue]="user">
+          {{ user.fullName }} ({{ user.email }})
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="bookCopy">Book Copy *</label>
+      <select
+        id="bookCopy"
+        pInputText
+        [(ngModel)]="selectedCopy"
+        [disabled]="loading || loadingCopies || availableCopies.length === 0"
+        class="w-full"
+      >
+        <option [ngValue]="null" disabled>Select a book copy</option>
+        <option *ngFor="let copy of availableCopies" [ngValue]="copy">
+          Barcode: {{ copy.barcode }}
+        </option>
+      </select>
+      <small *ngIf="availableCopies.length === 0" class="error-message">No available copies</small>
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate">Due Date *</label>
+      <input
+        id="dueDate"
+        type="date"
+        pInputText
+        [(ngModel)]="dueDate"
+        [disabled]="loading"
+        [min]="getTodayDateString()"
+        class="w-full"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="penalty">Penalty</label>
+      <p-inputNumber
+        id="penalty"
+        [(ngModel)]="penalty"
+        mode="decimal"
+        [min]="0"
+        [maxFractionDigits]="2"
+        placeholder="Enter penalty amount"
+        [disabled]="loading"
+        styleClass="w-full"
+      ></p-inputNumber>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Cancel"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      [disabled]="loading"
+      (click)="onCancel()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      label="Borrow"
+      icon="pi pi-book"
+      [loading]="loading"
+      [disabled]="loading || !isFormValid()"
+      (click)="onBorrow()"
+    ></button>
+  </ng-template>
+</p-dialog>

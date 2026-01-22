@@ -1,0 +1,45 @@
+<p-dialog
+  [(visible)]="visible"
+  [header]="isEditMode ? 'Edit Category' : 'Add Category'"
+  [modal]="true"
+  [style]="{ width: '500px' }"
+  [closable]="!loading"
+  (onHide)="close()"
+>
+  <div class="form-container">
+    <div class="form-group">
+      <label for="categoryName">Category Name *</label>
+      <input
+        id="categoryName"
+        type="text"
+        pInputText
+        [(ngModel)]="categoryName"
+        placeholder="Enter category name"
+        [disabled]="loading"
+        (keyup.enter)="onSave()"
+      />
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Cancel"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      [disabled]="loading"
+      (click)="onCancel()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      [label]="isEditMode ? 'Update' : 'Add'"
+      icon="pi pi-check"
+      [loading]="loading"
+      [disabled]="loading || !isFormValid()"
+      (click)="onSave()"
+    ></button>
+  </ng-template>
+</p-dialog>
+
